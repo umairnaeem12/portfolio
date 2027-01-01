@@ -3,7 +3,7 @@ export const profile = {
   email: "umairnaeem148@gmail.com",
   github: "https://github.com/umairnaeem12",
   // Add the full profile address and the links appear in the contact section and footer.
-  linkedin: null,
+  linkedin: "https://www.linkedin.com/in/umairnaeem21/",
   // Import a portrait and set it here. Until then the hero shows an illustrated character.
   photo: null,
 };
