@@ -10,7 +10,7 @@
   "vars": {
     "ALLOWED_ORIGINS": "https://umair.qovixlyai.com,https://umairnaeem12.github.io",
     // The domain has to stay verified in Resend.
-    "MAIL_FROM": "Portfolio <contact@mail.qovixlyai.com>",
+    "MAIL_FROM": "Portfolio <contact@umair.qovixlyai.com>",
     "MAIL_TO": "umairnaeem148@gmail.com"
   },
   "ratelimits": [
