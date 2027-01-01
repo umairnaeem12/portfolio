@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
-  // GitHub Pages serves this repo from /portfolio/. Change to "/" on a custom domain.
-  base: "/portfolio/",
+  // Relative, so the same build works on the custom domain and under github.io/portfolio/.
+  base: "./",
   plugins: [react()],
 });
