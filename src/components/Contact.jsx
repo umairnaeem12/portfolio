@@ -98,6 +98,7 @@ const Contact = ({ enquiry, onChange, onTopic }) => {
         email: email.trim(),
         topic: enquiry.topic,
         message: enquiry.message.trim(),
+        website: form.current.elements.website.value,
       });
       onChange({ ...enquiry, message: "", starter: "" });
       setStatus("sent");
@@ -234,6 +235,11 @@ const Contact = ({ enquiry, onChange, onTopic }) => {
                 className="flex flex-1 flex-col"
                 fieldClass="flex-1 leading-snug"
               />
+
+              {/* Bots fill this in, people never see it. */}
+              <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
+                <input type="text" name="website" aria-label="Leave empty" tabIndex={-1} autoComplete="off" />
+              </div>
 
               {status === "failed" && (
                 <div role="alert" className="rounded-2xl bg-pink p-5 text-lg leading-snug">

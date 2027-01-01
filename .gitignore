@@ -24,6 +24,8 @@ dist-ssr
 *.sw?
 
 .env
+.dev.vars*
+.wrangler
 
 # vscode
 .vscode

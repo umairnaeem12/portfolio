@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "portfolio-contact",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "routes": [{ "pattern": "contact.qovixlyai.com", "custom_domain": true }],
+  // RESEND_API_KEY is a secret: `npx wrangler@4 secret put RESEND_API_KEY -c worker/wrangler.jsonc`
+  "vars": {
+    "ALLOWED_ORIGINS": "https://umair.qovixlyai.com,https://umairnaeem12.github.io",
+    // Resend's shared sender only delivers to the Resend account's own email.
+    "MAIL_FROM": "Portfolio <onboarding@resend.dev>",
+    "MAIL_TO": "umairnaeem148@gmail.com"
+  },
+  "ratelimits": [
+    { "name": "PER_VISITOR", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } },
+    { "name": "OVERALL", "namespace_id": "4102", "simple": { "limit": 20, "period": 60 } }
+  ]
+}
