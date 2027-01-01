@@ -7,13 +7,15 @@ npm install
 npm run dev
 ```
 
-The contact form uses EmailJS. Add a `.env` file in the project root:
+The contact form posts to the Cloudflare Worker in `worker/`, which sends the message with Resend:
 
-```env
-VITE_APP_EMAILJS_SERVICE_ID=
-VITE_APP_EMAILJS_TEMPLATE_ID=
-VITE_APP_EMAILJS_PUBLIC_KEY=
+```bash
+npx wrangler@4 login
+npm run worker:deploy
+npx wrangler@4 secret put RESEND_API_KEY -c worker/wrangler.jsonc
 ```
+
+Addresses and allowed sites are in `worker/wrangler.jsonc`.
 
 Text, projects and testimonials are in `src/content/site.js`.
 

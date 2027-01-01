@@ -1,5 +1,5 @@
 {
-  "homepage": "https://umairnaeem12.github.io/portfolio/",
+  "homepage": "https://umair.qovixlyai.com/",
   "name": "3dfolio",
   "private": true,
   "version": "0.0.0",
@@ -9,10 +9,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "worker:dev": "npx wrangler@4 dev -c worker/wrangler.jsonc",
+    "worker:deploy": "npx wrangler@4 deploy -c worker/wrangler.jsonc"
   },
   "dependencies": {
-    "@emailjs/browser": "^3.10.0",
     "@fontsource-variable/bricolage-grotesque": "^6.0.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
