@@ -1,27 +1,29 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/**/*.{js,jsx}"],
-  mode: "jit",
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
-        primary: "#050816",
-        secondary: "#aaa6c3",
-        tertiary: "#151030",
-        "black-100": "#100d25",
-        "black-200": "#090325",
-        "white-100": "#f3f3f3",
+        page: "#f4f1fb",
+        ink: "#1b1038",
+        muted: "#5d5378",
+        line: "#ddd6ee",
+        violet: "#5a2bff",
+        yellow: "#ffd53d",
+        pink: "#ffb3d1",
+        mint: "#b6f0d6",
       },
-      boxShadow: {
-        card: "0px 35px 120px -15px #211e35",
+      borderRadius: { tile: "1.875rem" },
+      fontFamily: {
+        sans: ['"Bricolage Grotesque Variable"', "system-ui", "sans-serif"],
       },
-      screens: {
-        xs: "450px",
-      },
-      backgroundImage: {
-        "hero-pattern": "url('/src/assets/herobg.png')",
-      },
+      maxWidth: { site: "100rem" },
+      transitionTimingFunction: { smooth: "cubic-bezier(0.22, 1, 0.36, 1)" },
     },
   },
-  plugins: [],
+  plugins: [
+    // Laptop screens with little height, where the held diagnosis panel needs to be smaller.
+    // A variant, because a raw entry in `screens` switches off every `max-*` class.
+    ({ addVariant }) => addVariant("short", "@media (min-width: 1024px) and (max-height: 48rem)"),
+  ],
 };
